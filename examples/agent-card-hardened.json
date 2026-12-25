@@ -1,0 +1,73 @@
+{
+  "name": "Example Invoice Verifier Agent",
+  "description": "Verifies structured invoice metadata and returns deterministic validation results.",
+  "url": "https://agent.example.com/a2a",
+  "version": "1.2.0",
+  "protocolVersion": "0.3.0",
+  "provider": {
+    "organization": "Example Corp",
+    "url": "https://example.com"
+  },
+  "documentationUrl": "https://docs.example.com/a2a/invoice-verifier",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "stateTransitionHistory": false
+  },
+  "pushNotificationConfig": {
+    "signingAlgorithm": "ES256",
+    "jwksUrl": "https://agent.example.com/.well-known/jwks.json"
+  },
+  "securitySchemes": {
+    "oauth2": {
+      "type": "oauth2",
+      "flows": {
+        "authorizationCode": {
+          "authorizationUrl": "https://auth.example.com/oauth/authorize",
+          "tokenUrl": "https://auth.example.com/oauth/token",
+          "pkce": true,
+          "scopes": {
+            "invoices:verify": "Verify invoice totals and tax fields"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2": [
+        "invoices:verify"
+      ]
+    }
+  ],
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "verify-invoice",
+      "name": "Verify Invoice",
+      "description": "Validates invoice line items and currency totals.",
+      "tags": [
+        "finance",
+        "validation"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "protected": "eyJhbGciOiJFUzI1NiIsImtpZCI6ImFnZW50LWtleS0yMDI2In0",
+      "signature": "MEUCIQDK example-placeholder-signature-bytes"
+    }
+  ]
+}

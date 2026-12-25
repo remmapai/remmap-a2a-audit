@@ -1,0 +1,38 @@
+name: "RemMap A2A Audit"
+description: "Audit Agent-to-Agent (A2A) Agent Cards and multi-agent manifests offline (or SSRF-safe live) with SARIF output."
+author: "RemMap"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "Agent Card JSON file, directory, or HTTPS URL (when live=true) to audit"
+    required: true
+  live:
+    description: "Enable SSRF-safe live HTTPS fetching of /.well-known/agent-card.json (default: false)"
+    required: false
+    default: "false"
+  fail-on:
+    description: "Minimum severity to fail CI: error, warning, info, never"
+    required: false
+    default: "error"
+  baseline:
+    description: "Optional baseline JSON file path to suppress known findings"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-a2a-audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_LIVE: ${{ inputs.live }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"
