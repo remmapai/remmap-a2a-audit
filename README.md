@@ -15,7 +15,15 @@ Ships as a **CLI**, **Python library**, **SARIF 2.1.0 emitter**, **GitHub Action
 ## Install
 
 ```bash
+# PyPI
 pip install remmap-a2a-audit
+
+# Homebrew (macOS / Linux)
+brew install remmapai/tap/remmap-a2a-audit
+
+# Scoop (Windows)
+scoop bucket add remmap https://github.com/remmapai/scoop-bucket
+scoop install remmap/remmap-a2a-audit
 ```
 
 Or run directly from source (zero external dependencies, Python 3.10+):
@@ -50,13 +58,36 @@ remmap-a2a-audit mcp-server
 ## GitHub Action
 
 ```yaml
-- uses: remmapai/remmap-a2a-audit@v0.1.0
-  with:
-    path: ./agent-cards
-    fail-on: error
-    sarif-file: a2a.sarif
+name: A2A Agent Card audit
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: remmapai/remmap-a2a-audit@v0.1.0
+        with:
+          path: ./agent-cards
+          fail-on: error
+          sarif-file: a2a.sarif
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: a2a.sarif
 ```
 
 ## License
 
-MIT — [RemMap](https://remmap.com/tools)
+MIT — see [LICENSE](LICENSE). [RemMap](https://remmap.com/tools)
+
+- Maintainer: RemMap (`contact@remmap.com`)
+- Tools: https://remmap.com/tools
