@@ -1,3 +1,15 @@
+> **Archived — Consolidated into Flagship [remmapai/remmap](https://github.com/remmapai/remmap) (`v0.12.0+`)**
+>
+> Full rule parity (A2A001-A2A022) now ships directly inside flagship **RemMap** under the modular `ai-security` module via `remmap a2a` (plus unified `remmap scan` and MCP server tools).
+>
+> Install flagship RemMap instead:
+> ```bash
+> pip install remmap
+> remmap a2a .
+> ```
+
+---
+
 # remmap-a2a-audit
 
 Zero-dependency Python 3.10+ security auditor for **Agent-to-Agent (A2A) Agent Cards** (`/.well-known/agent-card.json` / `/.well-known/agent.json`) and multi-agent configuration manifests.
